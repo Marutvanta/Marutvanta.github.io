@@ -3,10 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marutvanta</title>
+  <meta name="description" content="Marutvanta builds thoughtful digital products and reliable app experiences.">
+  <title>Marutvanta — Digital products, built with clarity</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: rgba(16, 31, 53, .72);
+      --text: #f4f7fb;
+      --muted: #9eacc1;
+      --line: rgba(164, 190, 224, .16);
+      --accent: #7c8cff;
+      --accent-2: #31d6b3;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(circle at 83% 5%, rgba(124,140,255,.24), transparent 30%), radial-gradient(circle at 10% 30%, rgba(49,214,179,.10), transparent 28%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { padding: 26px 0; }
+    nav { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.02em; }
+    .mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; color: white; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 28px rgba(69, 105, 225, .32); }
+    .mark::after { content: "M"; font-size: 17px; font-weight: 850; }
+    .nav-link { color: var(--muted); font-size: 14px; transition: color .2s ease; }
+    .nav-link:hover { color: var(--text); }
+    .hero { min-height: 590px; display: grid; align-items: center; padding: 68px 0 92px; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 70px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #b8c2ff; border: 1px solid rgba(124,140,255,.3); background: rgba(124,140,255,.09); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 5px rgba(49,214,179,.12); }
+    h1 { max-width: 700px; margin: 22px 0 18px; font-size: clamp(44px, 7vw, 78px); line-height: 1.03; letter-spacing: -.065em; }
+    .gradient { background: linear-gradient(110deg, #fff 18%, #abb5ff 62%, #6ef0d1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { max-width: 570px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 31px; }
+    .btn { display: inline-flex; align-items: center; gap: 9px; border-radius: 12px; padding: 13px 18px; font-weight: 750; font-size: 14px; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .primary { color: #08111f; background: linear-gradient(100deg, #aab1ff, #66e7cf); box-shadow: 0 11px 30px rgba(95, 224, 201, .16); }
+    .secondary { color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.035); }
+    .orb { position: relative; min-height: 360px; display: grid; place-items: center; }
+    .orb::before { content: ""; position: absolute; width: 280px; height: 280px; border-radius: 50%; background: linear-gradient(145deg, rgba(124,140,255,.34), rgba(49,214,179,.05)); filter: blur(2px); box-shadow: 0 0 100px rgba(87, 113, 239, .18); }
+    .card { position: relative; width: min(100%, 350px); padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(155deg, rgba(24, 46, 78, .9), rgba(10, 21, 37, .82)); box-shadow: 0 25px 80px rgba(0,0,0,.28); transform: rotate(3deg); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .mini-label { color: var(--muted); font-size: 12px; }
+    .status { color: #77f0d1; font-size: 12px; font-weight: 750; }
+    .metric { padding: 26px 0 20px; font-size: 42px; font-weight: 800; letter-spacing: -.05em; }
+    .metric span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+    .bars { display: flex; align-items: end; gap: 8px; height: 72px; }
+    .bar { flex: 1; border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #8b98ff, #5060bf); opacity: .9; }
+    .bar:nth-child(1) { height: 38%; }.bar:nth-child(2) { height: 57%; }.bar:nth-child(3) { height: 48%; }.bar:nth-child(4) { height: 77%; }.bar:nth-child(5) { height: 67%; }.bar:nth-child(6) { height: 94%; }
+    .section { padding: 34px 0 86px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.025); }
+    .icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 22px; border-radius: 11px; color: #b9c1ff; background: rgba(124,140,255,.13); font-weight: 800; }
+    .feature h2 { margin: 0 0 8px; font-size: 17px; letter-spacing: -.02em; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer { padding: 25px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-link { color: #b8c2ff; }
+    @media (max-width: 780px) { .hero { padding-top: 45px; } .hero-grid { grid-template-columns: 1fr; gap: 30px; } .orb { min-height: 290px; } .features { grid-template-columns: 1fr; } h1 { font-size: clamp(43px, 14vw, 67px); } }
+    @media (max-width: 480px) { .wrap { width: min(var(--max), calc(100% - 28px)); } .nav-link { display: none; } .hero { min-height: auto; padding-bottom: 60px; } .lede { font-size: 16px; } .footer-inner { flex-direction: column; gap: 8px; } }
+  </style>
 </head>
 <body>
-  <h1>Marutvanta</h1>
-  <p>Developer website.</p>
+  <header><div class="wrap"><nav><a class="brand" href="/"><span class="mark"></span><span>Marutvanta</span></a><a class="nav-link" href="/app-ads.txt">Authorized sellers</a></nav></div></header>
+  <main>
+    <section class="hero"><div class="wrap hero-grid"><div>
+      <div class="eyebrow"><span class="dot"></span> Digital product studio</div>
+      <h1>Build with <span class="gradient">clarity.</span></h1>
+      <p class="lede">Marutvanta creates thoughtful digital products and reliable app experiences—designed to be simple, useful, and ready to grow.</p>
+      <div class="actions"><a class="btn primary" href="/app-ads.txt">View app-ads.txt <span>↗</span></a><a class="btn secondary" href="#principles">Our principles <span>↓</span></a></div>
+    </div><div class="orb"><div class="card"><div class="card-top"><span class="mini-label">Marutvanta / overview</span><span class="status">● Live</span></div><div class="metric">Simple by design<span>Focused digital experiences</span></div><div class="bars"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div></div></div></div></section>
+    <section class="section" id="principles"><div class="wrap features"><article class="feature"><div class="icon">01</div><h2>Clear foundations</h2><p>Strong, lightweight systems that keep the experience fast and dependable.</p></article><article class="feature"><div class="icon">02</div><h2>Useful by default</h2><p>Every detail has a purpose, from the first tap to the final interaction.</p></article><article class="feature"><div class="icon">03</div><h2>Built to evolve</h2><p>Flexible digital products that can grow naturally with their audience.</p></article></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© 2026 Marutvanta</span><a class="footer-link" href="/app-ads.txt">app-ads.txt</a></div></footer>
 </body>
 </html>
