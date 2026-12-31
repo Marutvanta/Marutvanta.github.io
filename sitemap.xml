@@ -3,4 +3,6 @@
   <url><loc>https://marutvanta.github.io/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://marutvanta.github.io/privacy.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://marutvanta.github.io/account-delete.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://marutvanta.github.io/discount-tracker/privacy.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://marutvanta.github.io/discount-tracker/delete-account.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
 </urlset>
